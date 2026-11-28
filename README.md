@@ -2,7 +2,7 @@
 
 ### Your favorite sarcastic AI-powered Twitch chatbot.
 
-![Version](https://img.shields.io/badge/version-2.0.0--beta.2-blueviolet?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.3-blueviolet?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)
 ![Status](https://img.shields.io/badge/Development-Active-success?style=for-the-badge)
@@ -29,6 +29,7 @@ Powered by locally hosted artificial intelligence, P0tatoshkaa combines witty re
 - Direct factual answers for supported GWENT queries
 - Short-term conversation memory with separate sessions per viewer and channel
 - Context-aware GWENT follow-up questions and typo confirmation for supported queries
+- Anti-hallucination safeguards for recognized GWENT questions
 
 ## Commands
 
@@ -49,9 +50,12 @@ P0tatoshkaa now uses a local GWENT.ONE database to look up card information rath
 - Context-aware follow-up questions about the last discussed card.
 - Typo suggestions and confirmation for supported card queries.
 - Separate factual GWENT responses and playful general conversation.
+- Recognized GWENT queries without matching verified data return a clarification or a not-found response instead of falling back to creative answers.
+- Failed card lookups do not establish a verified card in conversation memory.
+- Improved topic separation to reduce unsupported GWENT claims in general conversation.
 - In-game collection statistics from a verified collection snapshot (1,558 card copies, including duplicate Bronze copies).
 
-Current database snapshot: **14.10.0**. Automatic Balance Council updates are not implemented yet. Complex questions and AI-generated translations may still contain inaccuracies. This is an unofficial fan project, not affiliated with CD Projekt RED.
+Current database snapshot: **14.10.0**. Automatic Balance Council updates are not implemented yet. Anti-hallucination safeguards reduce unsupported claims but do not guarantee accuracy for every formulation. Complex questions and AI-generated translations may still contain inaccuracies. This is an unofficial fan project, not affiliated with CD Projekt RED.
 
 Card data source: [GWENT.ONE API](https://api.gwent.one/). The database is stored locally and is not distributed in this repository.
 
@@ -61,6 +65,7 @@ Card data source: [GWENT.ONE API](https://api.gwent.one/). The database is store
 - `!ai how many provisions is Renfri?`
 - `!ai what is Resilience?`
 - `!ai what does Vilgefortz Renegade do?`
+- `!ai what is Potato Peeler GWENT card` (example of an unknown-card lookup)
 
 ### Conversation Memory
 
@@ -81,6 +86,14 @@ Example: `!ai what is Renfri?` → `!ai how many provisions?` → `!ai is it gol
 - Qwen3 8B
 
 ## Changelog
+
+### v2.0.0-beta.3 — Anti-Hallucination Update
+- Added safeguards against invented cards, factions and unsupported GWENT facts for recognized queries.
+- Improved handling of unknown card names and unclear GWENT questions with explicit not-found responses or requests for clarification.
+- Prevented failed lookups from being treated as verified cards in conversation memory.
+- Improved topic separation between GWENT and general AI conversation to reduce context-related hallucinations.
+- Preserved short-term memory settings (10 question-and-answer pairs; 30-minute inactivity timeout) and the sarcastic personality for general conversation.
+- Tested unknown-card handling, ambiguous faction follow-ups, topic clarification, general conversation, Renfri's provision cost and the Doomed mechanic in Twitch chat.
 
 ### v2.0.0-beta.2 — Memory & Accuracy Update
 - Added short-term, per-viewer and per-channel conversation memory (10 question-and-answer pairs; 30-minute inactivity timeout).
@@ -125,6 +138,7 @@ Example: `!ai what is Renfri?` → `!ai how many provisions?` → `!ai is it gol
 
 - [x] Local GWENT card database and keyword integration
 - [x] Direct card ability and provision lookup for supported questions
+- [x] Anti-hallucination safeguards for recognized GWENT queries and tested follow-ups
 - [ ] Complete GWENT accuracy and multilingual testing
 - [x] Exact-name priority and ambiguous partial-name handling for tested queries
 - [ ] Further card name and typo recognition testing
