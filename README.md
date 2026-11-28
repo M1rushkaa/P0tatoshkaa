@@ -2,7 +2,7 @@
 
 ### Your favorite sarcastic AI-powered Twitch chatbot.
 
-![Version](https://img.shields.io/badge/version-2.0.0--beta.1-blueviolet?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.0.0--beta.2-blueviolet?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)
 ![Status](https://img.shields.io/badge/Development-Active-success?style=for-the-badge)
@@ -27,6 +27,8 @@ Powered by locally hosted artificial intelligence, P0tatoshkaa combines witty re
 - Active development
 - Local GWENT card database and keyword lookup
 - Direct factual answers for supported GWENT queries
+- Short-term conversation memory with separate sessions per viewer and channel
+- Context-aware GWENT follow-up questions and typo confirmation for supported queries
 
 ## Commands
 
@@ -42,7 +44,10 @@ P0tatoshkaa now uses a local GWENT.ONE database to look up card information rath
 - 1,381 card records, including non-collectible cards and leader abilities.
 - 83 recognized gameplay keywords and mechanics.
 - Card ability and provision lookups directly from the database for supported questions.
-- Card name disambiguation for supported queries.
+- Exact card names take priority over partial matches; ambiguous partial names can prompt a selection.
+- Direct lookup of additional card statistics, including power, armor, rarity, faction, type and Gold/Bronze classification (supported queries; further testing in progress).
+- Context-aware follow-up questions about the last discussed card.
+- Typo suggestions and confirmation for supported card queries.
 - Separate factual GWENT responses and playful general conversation.
 - In-game collection statistics from a verified collection snapshot (1,558 card copies, including duplicate Bronze copies).
 
@@ -57,6 +62,16 @@ Card data source: [GWENT.ONE API](https://api.gwent.one/). The database is store
 - `!ai what is Resilience?`
 - `!ai what does Vilgefortz Renegade do?`
 
+### Conversation Memory
+
+- Remembers up to 10 recent question-and-answer pairs per viewer and Twitch channel.
+- Sessions expire after 30 minutes of inactivity.
+- Remembers the last discussed GWENT card for supported follow-up questions.
+- Memory is kept in RAM and is cleared when the bot restarts; it is not saved to a conversation file.
+- General conversation and multilingual follow-up behavior are still being tested.
+
+Example: `!ai what is Renfri?` → `!ai how many provisions?` → `!ai is it gold or bronze?`
+
 ## Technology Stack
 
 - Python
@@ -66,6 +81,14 @@ Card data source: [GWENT.ONE API](https://api.gwent.one/). The database is store
 - Qwen3 8B
 
 ## Changelog
+
+### v2.0.0-beta.2 — Memory & Accuracy Update
+- Added short-term, per-viewer and per-channel conversation memory (10 question-and-answer pairs; 30-minute inactivity timeout).
+- Added context-aware GWENT follow-up questions and card typo confirmation for supported queries.
+- Prioritized exact card names over partial matches while retaining disambiguation for ambiguous names.
+- Improved direct card statistic lookups, including Gold/Bronze classification.
+- Fixed incorrect answers to supported Gold/Bronze follow-up questions.
+- Verified selected card lookups, provision and rarity follow-ups, color classification and typo confirmation in Twitch chat.
 
 ### v2.0.0-beta.1 — The GWENT Update
 - Added local GWENT.ONE database integration with 1,381 card records and 83 keywords.
@@ -103,13 +126,15 @@ Card data source: [GWENT.ONE API](https://api.gwent.one/). The database is store
 - [x] Local GWENT card database and keyword integration
 - [x] Direct card ability and provision lookup for supported questions
 - [ ] Complete GWENT accuracy and multilingual testing
-- [ ] Consistent card name disambiguation across query types
+- [x] Exact-name priority and ambiguous partial-name handling for tested queries
+- [ ] Further card name and typo recognition testing
 - [ ] Dedicated `!card` command
 - [ ] Automatic Balance Council database updates
 
 - [ ] Advanced content moderation
 - [ ] Additional chat commands
-- [ ] Conversation memory
+- [x] Short-term conversation memory
+- [ ] Further general conversation memory testing
 - [ ] Automatic chat greetings
 - [ ] Custom personality settings
 - [ ] Official website
