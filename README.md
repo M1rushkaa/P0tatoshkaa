@@ -2,7 +2,7 @@
 
 ### Your favorite sarcastic AI-powered Twitch chatbot.
 
-![Version](https://img.shields.io/badge/version-2.0.0--beta.3-blueviolet?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.0.0-blueviolet?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)
 ![Status](https://img.shields.io/badge/Development-Active-success?style=for-the-badge)
@@ -11,71 +11,80 @@
 
 ## About
 
-P0tatoshkaa is a custom AI-powered Twitch chatbot designed to make chat more interactive, entertaining and unpredictable.
+P0tatoshkaa is a custom, locally powered AI Twitch chatbot designed to make chat useful, interactive and entertaining. It combines practical answers, playful sarcasm and a dedicated factual GWENT mode.
 
-Powered by locally hosted artificial intelligence, P0tatoshkaa combines witty responses, sarcasm, humor and multilingual communication.
+Version **2.0.0 — The GWENT Update** is the first non-beta release of the GWENT integration.
 
 ## Features
 
-- AI-powered conversations
-- Sarcastic and playful personality
-- Multilingual communication
-- Multi-channel support
-- Colored chat messages
-- Randomized command assistance
-- Locally hosted AI
-- Active development
-- Local GWENT card database and keyword lookup
-- Direct factual answers for supported GWENT queries
-- Short-term conversation memory with separate sessions per viewer and channel
-- Context-aware GWENT follow-up questions and typo confirmation for supported queries
-- Anti-hallucination safeguards for recognized GWENT questions
+- General AI conversations, explanations and practical advice with optional sarcasm and humor.
+- English-first communication with multilingual capabilities.
+- Separate general AI and factual GWENT modes.
+- Case-insensitive bot mentions, shared with the general AI command.
+- Multi-channel support, colored chat messages and randomized command assistance.
+- Local Qwen3 8B inference with startup preloading and a 30-minute model keep-alive.
+- Short-term, per-viewer and per-channel conversation memory.
+- Local GWENT card and keyword database with automatic updates.
+- Smart card and keyword search, typo suggestions and variant disambiguation.
+- Direct database answers for supported GWENT queries and anti-hallucination safeguards.
+- Input and output safety filtering, with playful safe responses to blocked requests.
+- Command cooldown to reduce spam.
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `!ai <message>` | Talk to P0tatoshkaa or ask about GWENT cards and mechanics |
-| `!ahoj` | Get a friendly greeting |
+| `!ai <message>` | Ask a general question or chat with P0tatoshkaa |
+| `@p0tatoshkaa <message>` | Alternative to !ai; capitalization does not matter |
+| `!gwent <question>` | Ask about GWENT cards, statistics or mechanics without sarcasm |
+| `!ai` / `!gwent` | Receive randomized command assistance with usage examples |
 
-## GWENT Integration — Beta
+The original test command `!ahoj` has been removed. Explicit GWENT questions in general AI mode are directed to `!gwent`.
 
-P0tatoshkaa now uses a local GWENT.ONE database to look up card information rather than relying solely on AI-generated knowledge.
+## GWENT Integration
 
-- 1,381 card records, including non-collectible cards and leader abilities.
-- 83 recognized gameplay keywords and mechanics.
-- Card ability and provision lookups directly from the database for supported questions.
-- Exact card names take priority over partial matches; ambiguous partial names can prompt a selection.
-- Direct lookup of additional card statistics, including power, armor, rarity, faction, type and Gold/Bronze classification (supported queries; further testing in progress).
-- Context-aware follow-up questions about the last discussed card.
-- Typo suggestions and confirmation for supported card queries.
-- Separate factual GWENT responses and playful general conversation.
-- Recognized GWENT queries without matching verified data return a clarification or a not-found response instead of falling back to creative answers.
-- Failed card lookups do not establish a verified card in conversation memory.
-- Improved topic separation to reduce unsupported GWENT claims in general conversation.
-- In-game collection statistics from a verified collection snapshot (1,558 card copies, including duplicate Bronze copies).
+P0tatoshkaa uses a local GWENT.ONE database for card information instead of relying solely on AI-generated knowledge.
 
-Current database snapshot: **14.10.0**. Automatic Balance Council updates are not implemented yet. Anti-hallucination safeguards reduce unsupported claims but do not guarantee accuracy for every formulation. Complex questions and AI-generated translations may still contain inaccuracies. This is an unofficial fan project, not affiliated with CD Projekt RED.
+- Direct card ability, power, provision, armor, rarity, faction, type and Gold/Bronze lookups for supported queries.
+- Exact card names take priority; ambiguous, shortened or misspelled names can prompt a selection.
+- Fuzzy search for card names and gameplay keywords, including shortened names.
+- Confirmation with `!gwent yes` or `!gwent no` for suggested matches.
+- Variant discovery and counting from database matches rather than model guesses.
+- Context-aware questions about the last discussed card and selection of another variant.
+- Preservation of the requested statistic when a user selects a suggested card variant.
+- Explicit not-found responses or requests for clarification when verified information is unavailable.
+- The initial 14.10.0 snapshot contained 1,381 card records (including non-collectible records) and 83 recognized keywords. These counts may change with updates.
+- Historical in-game collection snapshot: 1,558 card copies, including duplicate Bronze copies; this is not a count of unique database records.
 
-Card data source: [GWENT.ONE API](https://api.gwent.one/). The database is stored locally and is not distributed in this repository.
+### Automatic database updates
+
+- Checks for a newer database at startup and every six hours while running.
+- Validates downloaded data before replacing the local database and reloads it without restarting the bot.
+- Preserves the previous working database if a download or validation fails.
+- Saves database backups and JSON change logs for power and provision changes.
+
+The developer observed a successful live update from **14.10.0 to 14.12.0**, reporting 68 power/provision changes, followed by a successful no-new-version check. Future updates depend on the availability and compatibility of the GWENT.ONE API.
+
+Card data source: [GWENT.ONE API](https://api.gwent.one/). The database is stored locally and is not distributed in this repository. This is an unofficial fan project, not affiliated with CD Projekt RED.
 
 ### Example questions
 
-- `!ai what does Heatwave do?`
-- `!ai how many provisions is Renfri?`
-- `!ai what is Resilience?`
-- `!ai what does Vilgefortz Renegade do?`
-- `!ai what is Potato Peeler GWENT card` (example of an unknown-card lookup)
+- `!gwent what does Heatwave do?`
+- `!gwent how many provisions?`
+- `!gwent what is asimilate?` → confirm with `!gwent yes`
+- `!gwent how many provision has velgefotz` → select the intended Vilgefortz variant
+- `!gwent how many Vilgefortz cards are there?`
+- `!gwent what is Potato Peeler?` (unknown-card lookup)
+- `!ai why is the sky blue?`
+- `@P0tatoshkaa tell me a joke`
 
 ### Conversation Memory
 
-- Remembers up to 10 recent question-and-answer pairs per viewer and Twitch channel.
+- Up to 10 recent question-and-answer pairs per session, separated by viewer, Twitch channel and mode.
+- `!ai` and bot mentions share general conversation memory; `!gwent` has separate memory.
 - Sessions expire after 30 minutes of inactivity.
 - Remembers the last discussed GWENT card for supported follow-up questions.
-- Memory is kept in RAM and is cleared when the bot restarts; it is not saved to a conversation file.
-- General conversation and multilingual follow-up behavior are still being tested.
-
-Example: `!ai what is Renfri?` → `!ai how many provisions?` → `!ai is it gold or bronze?`
+- Memory is kept in RAM and cleared when the bot restarts.
 
 ## Technology Stack
 
@@ -84,8 +93,39 @@ Example: `!ai what is Renfri?` → `!ai how many provisions?` → `!ai is it gol
 - Twitch EventSub
 - Ollama
 - Qwen3 8B
+- GWENT.ONE API
+
+## Testing and Limitations
+
+The final hotfix was reported to pass 48 automated tests on simulated data. The developer also tested the bot live on Twitch, including general factual answers, arithmetic, shared AI/mention context, misspelled card and keyword lookups, variant selection and counting, unknown-card handling, database updates and two attempts to elicit racial slurs.
+
+General AI answers are generated locally without live web browsing and may be inaccurate or outdated. GWENT safeguards, fuzzy matching and safety filters reduce errors and harmful output but cannot guarantee perfect accuracy or moderation. Some ambiguous follow-ups may return a card description rather than the intended statistic. English is preferred; multilingual behavior has not been exhaustively tested.
 
 ## Changelog
+
+### v2.0.0 — The GWENT Update
+- Finalized the dedicated GWENT mode and general AI mode.
+- Prioritized useful, substantive AI answers over forced jokes; retained playful sarcasm.
+- Added repeated-answer detection and retry behavior, increased the general AI reply limit to 300 characters and removed Markdown emphasis markers.
+- Added database-driven fuzzy search for shortened and misspelled card names and gameplay keywords.
+- Added variant discovery, counting, selection and support for questions about another variant.
+- Fixed singular/plural provision query handling and retained the requested statistic during variant selection.
+- Preserved automatic database updates, backups, JSON change logs, memory and safety filters.
+- Verified selected regression cases and safety checks in live Twitch chat.
+
+### v2.0.0-beta.5 — Stability & Startup Update
+- Improved separation of general AI and GWENT conversation.
+- Restored explicit not-found responses, typo suggestions and confirmation.
+- Added Qwen3 startup preloading and a 30-minute model keep-alive.
+- Preserved automatic database updates and safety filtering.
+
+### v2.0.0-beta.4 — Dual Mode & Safety Update
+- Added dedicated `!gwent` command and case-insensitive bot mentions for general conversation.
+- Removed the test greeting command `!ahoj`.
+- Separated general AI and GWENT conversation memory.
+- Added randomized GWENT command assistance with examples.
+- Added input/output safety filters and cooldown protection.
+- Implemented automatic GWENT database checks, backups and JSON change logs.
 
 ### v2.0.0-beta.3 — Anti-Hallucination Update
 - Added safeguards against invented cards, factions and unsupported GWENT facts for recognized queries.
@@ -136,21 +176,17 @@ Example: `!ai what is Renfri?` → `!ai how many provisions?` → `!ai is it gol
 
 ## Development Roadmap
 
-- [x] Local GWENT card database and keyword integration
-- [x] Direct card ability and provision lookup for supported questions
-- [x] Anti-hallucination safeguards for recognized GWENT queries and tested follow-ups
-- [ ] Complete GWENT accuracy and multilingual testing
-- [x] Exact-name priority and ambiguous partial-name handling for tested queries
-- [ ] Further card name and typo recognition testing
-- [ ] Dedicated `!card` command
-- [ ] Automatic Balance Council database updates
-
-- [ ] Advanced content moderation
-- [ ] Additional chat commands
-- [x] Short-term conversation memory
-- [ ] Further general conversation memory testing
+- [x] Local GWENT database and keyword integration
+- [x] Direct card ability and statistic lookup for supported questions
+- [x] Dedicated `!gwent` mode and case-insensitive mentions
+- [x] Automatic Balance Council database updates
+- [x] Short-term conversation memory with separate modes
+- [x] Smart typo suggestions and variant disambiguation
+- [x] Basic safety filtering and anti-hallucination safeguards
+- [x] Startup model preloading
+- [ ] Continued accuracy, multilingual and moderation testing
+- [ ] Additional chat commands and custom personality settings
 - [ ] Automatic chat greetings
-- [ ] Custom personality settings
 - [ ] Official website
 - [ ] Management dashboard
 
