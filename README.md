@@ -2,7 +2,7 @@
 
 ### Your favorite sarcastic AI-powered Twitch chatbot.
 
-![Version](https://img.shields.io/badge/version-2.0.0-blueviolet?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.0.1-blueviolet?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=for-the-badge&logo=twitch&logoColor=white)
 ![Status](https://img.shields.io/badge/Development-Active-success?style=for-the-badge)
@@ -13,7 +13,7 @@
 
 P0tatoshkaa is a custom, locally powered AI Twitch chatbot designed to make chat useful, interactive and entertaining. It combines practical answers, playful sarcasm and a dedicated factual GWENT mode.
 
-Version **2.0.0 — The GWENT Update** is the first non-beta release of the GWENT integration.
+Current version: **2.0.1 — Natural Conversation & Accuracy Update**. Version 2.0.0 introduced the first non-beta release of the GWENT integration.
 
 ## Features
 
@@ -39,7 +39,7 @@ Version **2.0.0 — The GWENT Update** is the first non-beta release of the GWEN
 | `!gwent <question>` | Ask about GWENT cards, statistics or mechanics without sarcasm |
 | `!ai` / `!gwent` | Receive randomized command assistance with usage examples |
 
-The original test command `!ahoj` has been removed. Explicit GWENT questions in general AI mode are directed to `!gwent`.
+The original test command `!ahoj` has been removed. General AI mode can discuss GWENT as a game, including opinions and comparisons. Recognized requests for specific card facts are directed to `!gwent`.
 
 ## GWENT Integration
 
@@ -48,7 +48,9 @@ P0tatoshkaa uses a local GWENT.ONE database for card information instead of rely
 - Direct card ability, power, provision, armor, rarity, faction, type and Gold/Bronze lookups for supported queries.
 - Exact card names take priority; ambiguous, shortened or misspelled names can prompt a selection.
 - Fuzzy search for card names and gameplay keywords, including shortened names.
-- Confirmation with `!gwent yes` or `!gwent no` for suggested matches.
+- Natural-language confirmation, rejection and variant selection for suggested matches. Common confirmations are handled directly; more complex formulations can be interpreted by Qwen3, with card selection and factual data constrained to database matches.
+- Improved handling of omitted apostrophes, misspellings within sentences and follow-up card names.
+- Repeated or unclear selection requests preserve the pending candidates and original question instead of silently discarding them.
 - Variant discovery and counting from database matches rather than model guesses.
 - Context-aware questions about the last discussed card and selection of another variant.
 - Preservation of the requested statistic when a user selects a suggested card variant.
@@ -71,7 +73,7 @@ Card data source: [GWENT.ONE API](https://api.gwent.one/). The database is store
 
 - `!gwent what does Heatwave do?`
 - `!gwent how many provisions?`
-- `!gwent what is asimilate?` → confirm with `!gwent yes`
+- `!gwent what is asimilate?` → confirm with `!gwent yes` or a natural affirmation
 - `!gwent how many provision has velgefotz` → select the intended Vilgefortz variant
 - `!gwent how many Vilgefortz cards are there?`
 - `!gwent what is Potato Peeler?` (unknown-card lookup)
@@ -97,11 +99,20 @@ Card data source: [GWENT.ONE API](https://api.gwent.one/). The database is store
 
 ## Testing and Limitations
 
-The final hotfix was reported to pass 48 automated tests on simulated data. The developer also tested the bot live on Twitch, including general factual answers, arithmetic, shared AI/mention context, misspelled card and keyword lookups, variant selection and counting, unknown-card handling, database updates and two attempts to elicit racial slurs.
+Version 2.0.0 was reported to pass 48 automated tests on simulated data; the revised 2.0.1 package was reported to pass 82. In live Twitch testing of the revised 2.0.1, repeating a misspelled Vilgefortz query preserved both candidates, `just vilgefortz` selected the base card, the subsequent provision question returned 9, and `yea this` confirmed Korathi Heatwave. General GWENT discussion and redirection of specific card questions were also tested during the 2.0.1 development cycle. The developer also tested the bot live on Twitch, including general factual answers, arithmetic, shared AI/mention context, misspelled card and keyword lookups, variant selection and counting, unknown-card handling, database updates and two attempts to elicit racial slurs.
 
-General AI answers are generated locally without live web browsing and may be inaccurate or outdated. GWENT safeguards, fuzzy matching and safety filters reduce errors and harmful output but cannot guarantee perfect accuracy or moderation. Some ambiguous follow-ups may return a card description rather than the intended statistic. English is preferred; multilingual behavior has not been exhaustively tested.
+General AI answers are generated locally without live web browsing and may be inaccurate or outdated. GWENT safeguards, fuzzy matching and safety filters reduce errors and harmful output but cannot guarantee perfect accuracy or moderation. Some ambiguous follow-ups may return a card description rather than the intended statistic. Natural-language intent classification can misinterpret a reply, and successful live examples do not establish that all formulations will work. English is preferred; multilingual behavior has not been exhaustively tested.
 
 ## Changelog
+
+### v2.0.1 — Natural Conversation & Accuracy Update
+- Allowed general AI discussion of GWENT, including opinions, recommendations and game comparisons, while preserving the dedicated factual command for recognized card queries.
+- Improved card name normalization, including missing apostrophes, conversational wording and typos within questions.
+- Added flexible confirmation and rejection, with Qwen3-assisted semantic interpretation of more complex replies and variant selections.
+- Kept card selection constrained to database candidates and card facts grounded in the database.
+- Fixed loss of pending card choices when a user repeats a misspelled query; preserved the original question during selection.
+- Preserved automatic database updates, separate conversation memory and safety filters.
+- Consolidated iterative fixes into one version. Selected regression cases were tested live in Twitch chat; 82 automated tests were reported on simulated data.
 
 ### v2.0.0 — The GWENT Update
 - Finalized the dedicated GWENT mode and general AI mode.
